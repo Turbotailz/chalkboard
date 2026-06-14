@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Display a message on your screen — perfect for loud venues."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>Chalkboard</title>
+  </head>
+  <body>
+    <div id="app">
+      <main id="display" aria-live="polite">
+        <p id="message" class="message"></p>
+      </main>
+
+      <div id="controls" class="controls hidden" aria-hidden="true">
+        <div class="controls-panel">
+          <label class="sr-only" for="message-input">Your message</label>
+          <textarea
+            id="message-input"
+            rows="3"
+            placeholder="Type your message…"
+            maxlength="280"
+          ></textarea>
+
+          <div class="controls-actions">
+            <button type="button" id="btn-show" class="btn primary">
+              Show
+            </button>
+            <button type="button" id="btn-save" class="btn">Save</button>
+            <button type="button" id="btn-saved" class="btn">Saved</button>
+            <button type="button" id="btn-fullscreen" class="btn icon" title="Fullscreen">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside id="saved-panel" class="saved-panel hidden" aria-hidden="true">
+        <div class="saved-panel-inner">
+          <header class="saved-header">
+            <h2>Saved messages</h2>
+            <button type="button" id="btn-close-saved" class="btn icon" title="Close">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </header>
+          <ul id="saved-list" class="saved-list"></ul>
+          <p id="saved-empty" class="saved-empty hidden">No saved messages yet.</p>
+        </div>
+      </aside>
+
+      <div id="hint" class="hint">Tap to edit</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
