@@ -2,6 +2,8 @@
 
 Display a short message on your screen — white text on black, as large as possible. Built for loud venues where typing beats shouting.
 
+**Live app:** [chalkboard-6zp.pages.dev](https://chalkboard-6zp.pages.dev/)
+
 ![Chalkboard showing “What track is this?” on a black background](docs/screenshot.png)
 
 ## Features
@@ -28,30 +30,16 @@ npm run preview
 
 ## Deploy to Cloudflare Pages
 
-### Option A — GitHub integration (recommended)
+This project is deployed via [Cloudflare Pages](https://chalkboard-6zp.pages.dev/) with GitHub integration. Pushes to `main` deploy automatically.
 
-1. Push this repo to GitHub.
-2. In the [Cloudflare dashboard](https://dash.cloudflare.com/) go to **Workers & Pages → Create → Pages → Connect to Git**.
-3. Select the `Turbotailz/chalkboard` repository.
-4. Use these build settings:
+Build settings:
 
-   | Setting | Value |
-   |---------|-------|
-   | Framework preset | None |
-   | Build command | `npm run build` |
-   | Build output directory | `dist` |
-   | Node.js version | 22 |
-
-5. Deploy. Every push to `main` will publish automatically.
-
-### Option B — GitHub Actions
-
-This repo includes a workflow that deploys on push to `main`. Add these repository secrets:
-
-- `CLOUDFLARE_API_TOKEN` — [Create an API token](https://dash.cloudflare.com/profile/api-tokens) with **Cloudflare Pages — Edit** permission.
-- `CLOUDFLARE_ACCOUNT_ID` — Found on the Cloudflare dashboard overview page.
-
-The first deploy creates the Pages project `chalkboard`. You can rename it in the Cloudflare dashboard if you prefer.
+| Setting | Value |
+|---------|-------|
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node.js version | 22 |
 
 ## Usage
 
